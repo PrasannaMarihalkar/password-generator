@@ -13,7 +13,7 @@ def print_banner():
     banner = f"""
 {'=' * 56}
   {APP_NAME}
-  Version {VERSION} | NIST SP 800-63-4 Compliant
+  Version {VERSION} | Guided by NIST SP 800-63B/63-4 length principles
   Powered by cryptographically secure entropy (secrets)
 {'=' * 56}"""
     print(banner)
@@ -130,6 +130,8 @@ def get_strength_label(entropy_bits):
 
 
 def estimate_crack_time(entropy_bits, guesses_per_second=1_000_000_000):
+    if entropy_bits >= 1024:
+        return "practically infinite"
     total_combinations = 2 ** entropy_bits
     seconds = total_combinations / guesses_per_second
 
